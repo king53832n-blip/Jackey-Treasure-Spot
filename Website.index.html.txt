@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treasure Spot Snacks</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Roboto', sans-serif; margin:0; background:#f2f2f2; color:#333;}
+header { background:#ff4d4d; color:white; padding:20px; text-align:center; font-size:2em; font-weight:bold;}
+nav { display:flex; justify-content:center; gap:30px; margin-bottom:20px;}
+nav a { text-decoration:none; color:white; font-weight:bold;}
+.hero { background:url('https://images.unsplash.com/photo-1604908177523-c07f9a5c3aa4') no-repeat center center/cover; height:300px; display:flex; align-items:center; justify-content:center; color:white; font-size:2.5em; font-weight:bold; text-shadow:2px 2px 5px #000;}
+.products { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:20px; padding:40px; max-width:1200px; margin:auto;}
+.product-card { background:white; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1); padding:20px; text-align:center; transition:transform 0.3s;}
+.product-card:hover { transform:scale(1.05);}
+.product-card img { width:150px; height:150px; object-fit:cover; margin-bottom:15px;}
+.product-card h3 { margin:10px 0; font-size:1.2em;}
+.product-card p { font-size:1em; color:#ff4d4d; font-weight:bold;}
+.btn { background:#ff4d4d; color:white; padding:10px 20px; border:none; border-radius:8px; cursor:pointer; text-decoration:none; display:inline-block; margin-top:10px; font-weight:bold;}
+footer { background:#333; color:white; padding:20px; text-align:center; margin-top:40px;}
+.cart { position:fixed; top:80px; right:20px; background:white; padding:20px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2); max-width:300px;}
+.cart h3 { margin-top:0; text-align:center;}
+.cart-item { display:flex; justify-content:space-between; margin:10px 0;}
+.checkout-btn { width:100%; margin-top:10px;}
+</style>
+</head>
+<body>
+
+<header>Treasure Spot Snacks</header>
+<nav>
+<a href="#products">Products</a>
+<a href="#cart">Cart</a>
+</nav>
+
+<div class="hero">
+Your Favorite Chips & Snacks!
+</div>
+
+<section class="products" id="products">
+<div class="product-card" data-name="Lays Classic" data-price="20">
+<img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90" alt="Lays">
+<h3>Lays Classic</h3>
+<p>₹20</p>
+<button class="btn add-cart">Add to Cart</button>
+</div>
+<div class="product-card" data-name="American Tomato Kurkure" data-price="10">
+<img src="https://images.unsplash.com/photo-1614063809271-3e2e0dabbfc1" alt="American Tomato Kurkure">
+<h3>American Tomato Kurkure</h3>
+<p>₹10</p>
+<button class="btn add-cart">Add to Cart</button>
+</div>
+<div class="product-card" data-name="Masala Chips" data-price="15">
+<img src="https://images.unsplash.com/photo-1595080837343-b53d3d4e6f08" alt="Masala Chips">
+<h3>Masala Chips</h3>
+<p>₹15</p>
+<button class="btn add-cart">Add to Cart</button>
+</div>
+<div class="product-card" data-name="Spicy Kurkure" data-price="10">
+<img src="https://images.unsplash.com/photo-1612197522487-4b28c0ffbeaa" alt="Spicy Kurkure">
+<h3>Spicy Kurkure</h3>
+<p>₹10</p>
+<button class="btn add-cart">Add to Cart</button>
+</div>
+</section>
+
+<div class="cart" id="cart">
+<h3>Cart</h3>
+<div id="cart-items"></div>
+<p><strong>Total: ₹<span id="cart-total">0</span></strong></p>
+<button class="btn checkout-btn" id="checkout-btn">Checkout</button>
+</div>
+
+<footer>
+&copy; 2026 Treasure Spot. All Rights Reserved.
+</footer>
+
+<script>
+const cart = [];
+const cartItemsDiv = document.getElementById('cart-items');
+const cartTotal = document.getElementById('cart-total');
+
+document.querySelectorAll('.add-cart').forEach(btn => {
+btn.addEventListener('click', e => {
+const product = e.target.parentElement;
+const name = product.getAttribute('data-name');
+const price = parseInt(product.getAttribute('data-price'));
+const existing = cart.find(item => item.name === name);
+if(existing){ existing.qty += 1; }
+else { cart.push({name, price, qty:1}); }
+renderCart();
+});
+});
+
+function renderCart(){
+cartItemsDiv.innerHTML = '';
+let total = 0;
+cart.forEach(item => {
+total += item.price * item.qty;
+const div = document.createElement('div');
+div.classList.add('cart-item');
+div.innerHTML = `<span>${item.name} x${item.qty}</span><span>₹${item.price*item.qty}</span>`;
+cartItemsDiv.appendChild(div);
+});
+cartTotal.textContent = total;
+}
+
+document.getElementById('checkout-btn').addEventListener('click', () => {
+if(cart.length === 0){ alert("Cart is empty!"); }
+else { alert("Thank you for shopping! Total: ₹" + cartTotal.textContent); cart.length = 0; renderCart(); }
+});
+</script>
+
+</body>
+</html>
